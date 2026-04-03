@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КИМЧИК — Домашнее Кимчи</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:    #FF6B1A;
+  --orange-lt: #FFF2EA;
+  --orange-md: #FFE0CC;
+  --red:       #E8321A;
+  --yellow:    #FFD93D;
+  --yellow2:   #F5B800;
+  --green:     #4A9E44;
+  --bg:        #FFFAF5;
+  --bg2:       #FFF5EC;
+  --bg3:       #FFEEDD;
+  --card:      #FFFFFF;
+  --ink:       #1E0D00;
+  --brown:     #7A3B1E;
+  --muted:     #A06040;
+  --border:    rgba(255,107,26,0.14);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  height: 60px;
+  background: rgba(255,250,245,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 28px;
+}
+.nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nav-logo-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 20px; flex-shrink:0;
+}
+.nav-name {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px; color: var(--orange); line-height:1;
+}
+.nav-tagline {
+  font-size: 10px; color: var(--muted);
+  font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.nav-links { display:flex; gap:4px; list-style:none; }
+.nav-links a {
+  font-size: 12px; font-weight: 700;
+  color: var(--muted); text-decoration: none;
+  padding: 5px 12px; border-radius: 20px;
+  transition: background .2s, color .2s;
+}
+.nav-links a:hover { background: var(--orange-lt); color: var(--orange); }
+@media(max-width:600px){ .nav-links{display:none;} nav{padding:0 20px;} }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(150deg, #FF8040 0%, #FF5500 45%, #E02800 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding-top: 60px;
+}
+
+.hero-bg-kr {
+  position: absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.hero-bg-kr span {
+  position: absolute;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 900; color: #fff; opacity: 0.06; line-height:1; user-select:none;
+}
+.hero-bg-kr span:nth-child(1){ font-size: clamp(160px,26vw,320px); right:-20px; top:-30px; }
+.hero-bg-kr span:nth-child(2){ font-size: clamp(60px,10vw,120px); bottom:40px; left:-10px; opacity:0.04; }
+
+.hero-inner {
+  position: relative; z-index:2;
+  max-width: 1080px; margin:0 auto;
+  padding: 64px 28px 88px;
+  width: 100%;
+  display: grid; grid-template-columns: 1fr 340px; gap:48px; align-items:center;
+}
+@media(max-width:860px){ .hero-inner{ grid-template-columns:1fr; padding:48px 20px 72px; } }
+
+.hero-tag {
+  display: inline-flex; align-items:center; gap:8px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 30px; padding: 5px 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.9); margin-bottom: 24px;
+}
+.hero-tag-dot { width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 1.5s infinite; }
+
+.hero-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(52px, 10vw, 96px);
+  color: #fff; line-height: 0.95;
+  letter-spacing: 0.5px; margin-bottom: 12px;
+}
+.hero-title .hl { color: var(--yellow); }
+
+.hero-sub {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(18px, 3vw, 26px);
+  color: rgba(255,255,255,0.75); margin-bottom: 24px;
+}
+
+.hero-desc {
+  font-size: 15px; line-height: 1.8;
+  color: rgba(255,255,255,0.72);
+  max-width: 460px; margin-bottom: 40px; font-weight: 600;
+}
+
+.hero-stats { display:flex; gap:16px; flex-wrap:wrap; }
+.hero-stat {
+  background: rgba(255,255,255,0.14);
+  border-radius: 14px; padding: 12px 18px; text-align:center;
+  min-width: 88px;
+  transition: background .2s;
+}
+.hero-stat:hover { background: rgba(255,255,255,0.22); }
+.hero-stat-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: 26px; color: var(--yellow); display:block; line-height:1;
+}
+.hero-stat-label { font-size: 10px; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing:0.1em; text-transform:uppercase; margin-top:3px; }
+
+/* Mascot right side */
+.hero-mascot {
+  display: flex; flex-direction:column; align-items:center; gap:16px;
+}
+@media(max-width:860px){ .hero-mascot{display:none;} }
+.hero-mascot-face {
+  width: 260px; height: 260px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 120px;
+  animation: float 4s ease-in-out infinite;
+}
+.hero-mascot-caption {
+  font-family: 'Fredoka One', cursive;
+  font-size: 16px; color: rgba(255,255,255,0.6);
+  text-align: center;
+}
+
+.hero-scroll {
+  position: absolute; bottom: 28px; left:50%; transform:translateX(-50%);
+  font-size: 11px; color: rgba(255,255,255,0.4); font-weight:700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  display: flex; align-items:center; gap:8px; animation: float 2.5s ease-in-out infinite;
+}
+
+/* ─── TICKER ─── */
+.ticker {
+  background: var(--orange); overflow:hidden;
+  border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding: 11px 0;
+}
+.ticker-inner {
+  display: inline-block; white-space:nowrap;
+  font-family: 'Fredoka One', cursive;
+  font-size: 15px; color: #fff; letter-spacing: 0.08em;
+  animation: ticker 22s linear infinite;
+}
+.ticker-inner span { opacity: 0.5; margin: 0 6px; }
+
+/* ─── SECTION ─── */
+section { position: relative; }
+.wrap { max-width: 1080px; margin:0 auto; padding: 88px 28px; }
+@media(max-width:600px){ .wrap{padding:60px 20px;} }
+
+.sec-eyebrow {
+  display: inline-flex; align-items:center; gap:8px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 12px;
+}
+.sec-eyebrow::before { content:''; display:block; width:20px; height:2px; background:var(--orange); border-radius:2px; }
+
+.sec-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(30px, 5vw, 52px);
+  color: var(--ink); line-height: 1.05; margin-bottom: 48px;
+}
+.sec-title .hl { color: var(--orange); }
+.sec-title.light { color: #fff; }
+.sec-title.light .hl { color: var(--yellow); }
+
+/* ─── BENEFITS ─── */
+.benefits { background: var(--bg); }
+
+.benefits-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+@media(max-width:860px){ .benefits-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:500px){ .benefits-grid{grid-template-columns:1fr;} }
+
+.benefit-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  transition: transform .22s, box-shadow .22s;
+}
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255,107,26,0.12);
+}
+.benefit-icon { font-size: 32px; margin-bottom: 14px; display:block; }
+.benefit-kr {
+  font-family: 'Noto Serif KR', serif; font-size: 10px; font-weight: 700;
+  color: var(--orange); opacity: 0.4; letter-spacing: 0.15em; margin-bottom: 6px; display:block;
+}
+.benefit-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 20px; color: var(--ink); margin-bottom: 10px;
+}
+.benefit-text { font-size: 13px; line-height: 1.8; color: var(--muted); font-weight: 600; }
+.benefit-data {
+  margin-top: 14px; padding: 12px 14px;
+  background: var(--orange-lt); border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 12px; line-height: 1.7; color: var(--brown); font-weight: 700;
+}
+.benefit-data strong { color: var(--red); }
+
+/* Quote block */
+.kimchik-block {
+  margin-top: 40px;
+  background: var(--orange);
+  border-radius: 20px;
+  padding: 28px 32px;
+  display: flex; align-items:center; gap:24px;
+}
+@media(max-width:600px){ .kimchik-block{flex-direction:column; gap:16px; padding:24px 20px;} }
+.kimchik-block-face { font-size: 56px; flex-shrink:0; animation:float 3.5s ease-in-out infinite; }
+.kimchik-block-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(15px,2.2vw,19px); color: #fff; line-height: 1.5;
+}
+.kimchik-block-text em { color: var(--yellow); font-style:normal; }
+
+/* ─── NUTRITION ─── */
+.nutrition { background: linear-gradient(160deg, #1E0D00, #3A1800); color:#fff; }
+.nutrition .sec-eyebrow { color: rgba(255,107,26,0.8); }
+.nutrition .sec-eyebrow::before { background: rgba(255,107,26,0.8); }
+
+.nut-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+@media(max-width:760px){ .nut-grid{grid-template-columns:1fr; gap:40px;} }
+
+.nut-intro { font-size:15px; line-height:1.85; color:rgba(255,255,255,0.55); margin-bottom:32px; font-weight:600; }
+
+.vit-list { list-style:none; }
+.vit-item {
+  display: flex; align-items:baseline; gap:16px;
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.vit-letter {
+  font-family: 'Fredoka One', cursive; font-size:24px; color:var(--yellow);
+  min-width: 36px; line-height:1; flex-shrink:0;
+}
+.vit-name { font-size:14px; font-weight:800; color:#fff; margin-bottom:3px; }
+.vit-desc { font-size:12px; color:rgba(255,255,255,0.4); font-weight:600; }
+
+.bacteria-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,107,26,0.25);
+  border-radius: 16px; padding: 28px;
+}
+.bacteria-tag {
+  display:inline-block; background:var(--orange); color:#fff;
+  font-size:10px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+  padding: 4px 12px; border-radius:20px; margin-bottom:14px;
+}
+.bacteria-name { font-family:'Fredoka One',cursive; font-size:20px; color:var(--yellow); margin-bottom:10px; }
+.bacteria-text { font-size:13px; line-height:1.8; color:rgba(255,255,255,0.5); margin-bottom:16px; font-weight:600; }
+.bacteria-list { list-style:none; }
+.bacteria-item {
+  font-size:13px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.07);
+  color:rgba(255,255,255,0.5); display:flex; align-items:flex-start; gap:10px; font-weight:600;
+}
+.bacteria-item::before { content:'🌶️'; font-size:12px; flex-shrink:0; margin-top:1px; }
+
+.cal-box {
+  margin-top:18px; padding:20px 24px;
+  background: var(--orange); border-radius:14px;
+}
+.cal-label { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:6px; }
+.cal-num { font-family:'Fredoka One',cursive; font-size:44px; color:#fff; line-height:1; }
+.cal-unit { font-size:12px; color:rgba(255,255,255,0.65); margin-top:4px; font-weight:600; }
+.cal-detail { margin-top:10px; font-size:11px; color:rgba(255,255,255,0.45); line-height:1.8; font-weight:600; }
+
+/* ─── DOSAGE ─── */
+.dosage { background: var(--bg2); }
+
+.dos-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+@media(max-width:760px){ .dos-grid{grid-template-columns:1fr; gap:36px;} }
+
+.dose-table-wrap { overflow:hidden; border-radius:14px; border:1px solid var(--border); }
+.dose-table { width:100%; border-collapse:collapse; background:var(--card); }
+.dose-table th {
+  font-size:10px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+  color: var(--orange); padding:14px 18px; text-align:left;
+  border-bottom: 1px solid var(--border); background:var(--orange-lt);
+}
+.dose-table td {
+  font-size:14px; padding:14px 18px;
+  border-bottom: 1px solid var(--border); vertical-align:top; line-height:1.6;
+}
+.dose-table tr:last-child td { border-bottom:none; }
+.dose-table tr:hover td { background: var(--orange-lt); }
+.dose-cat { font-weight:800; color:var(--ink); font-size:14px; }
+.dose-sub { font-size:12px; color:var(--muted); font-weight:600; }
+.dose-amount { font-family:'Fredoka One',cursive; font-size:22px; color:var(--orange); display:block; }
+
+.dose-note {
+  margin-top:14px; padding:16px 18px;
+  background: var(--orange-lt); border-left:3px solid var(--orange);
+  border-radius: 0 10px 10px 0;
+  font-size:13px; color:var(--brown); font-weight:700; line-height:1.7;
+}
+
+/* Timing */
+.timing-list { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.timing-item {
+  background: var(--card); border-radius:12px; padding:15px 18px;
+  border: 1px solid var(--border);
+  display:flex; gap:14px; align-items:flex-start;
+  transition: transform .2s;
+}
+.timing-item:hover { transform:translateX(4px); }
+.timing-icon { font-size:22px; flex-shrink:0; }
+.timing-label { font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+.timing-text { font-size:13px; font-weight:600; color:var(--muted); line-height:1.6; }
+.t-go   .timing-label { color: var(--green); }
+.t-warn .timing-label { color: var(--yellow2); }
+.t-stop .timing-label { color: var(--red); }
+.t-tip  .timing-label { color: #2E86C1; }
+
+/* ─── CONTRA ─── */
+.contra { background: var(--bg); }
+
+.contra-layout { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+@media(max-width:760px){ .contra-layout{grid-template-columns:1fr; gap:28px;} }
+
+.contra-group { }
+.contra-group-label {
+  font-family:'Fredoka One',cursive; font-size:20px; margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+
+.contra-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.contra-item {
+  background: var(--card); border-radius:12px;
+  padding: 13px 16px; border: 1px solid var(--border);
+  display: grid; grid-template-columns: 22px 1fr; gap:12px; align-items:flex-start;
+}
+.contra-dot {
+  width:10px; height:10px; border-radius:50%; margin-top:5px;
+  flex-shrink:0;
+}
+.contra-dot.r { background:var(--red); }
+.contra-dot.y { background:var(--yellow2); }
+.contra-name { font-size:14px; font-weight:800; color:var(--ink); margin-bottom:3px; }
+.contra-reason { font-size:12px; color:var(--muted); font-weight:600; line-height:1.55; }
+
+.contra-note {
+  margin-top:36px; padding:20px 24px;
+  background: #FFF9E6; border-radius:14px;
+  border: 1px solid rgba(245,184,0,0.3);
+  display:flex; gap:18px; align-items:flex-start;
+}
+@media(max-width:600px){ .contra-note{flex-direction:column;gap:12px;} }
+.contra-note-face { font-size:44px; flex-shrink:0; animation:float 3s ease-in-out infinite; }
+.contra-note-text { font-size:14px; font-weight:700; color:var(--brown); line-height:1.75; }
+.contra-note-kr { font-family:'Noto Serif KR',serif; font-size:11px; color:var(--orange); display:block; margin-bottom:6px; letter-spacing:0.1em; opacity:0.6; }
+
+/* ─── PAIRINGS ─── */
+.pairings { background: linear-gradient(160deg, #1E0D00, #3A1800); color:#fff; }
+.pairings .sec-eyebrow { color: rgba(255,107,26,0.7); }
+.pairings .sec-eyebrow::before { background: rgba(255,107,26,0.7); }
+
+.pairs-grid {
+  display: grid; grid-template-columns: repeat(6,1fr); gap:10px; margin-bottom:44px;
+}
+@media(max-width:860px){ .pairs-grid{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:480px){ .pairs-grid{grid-template-columns:repeat(2,1fr);} }
+
+.pair-item {
+  background: rgba(255,255,255,0.06); border-radius:14px;
+  padding: 20px 12px; text-align:center;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: background .2s, transform .2s;
+}
+.pair-item:hover { background:rgba(255,107,26,0.2); transform:translateY(-3px); }
+.pair-emoji { font-size:34px; display:block; margin-bottom:8px; }
+.pair-kr { font-family:'Noto Serif KR',serif; font-size:10px; color:var(--orange); opacity:0.5; display:block; margin-bottom:3px; }
+.pair-name { font-family:'Fredoka One',cursive; font-size:15px; color:#fff; margin-bottom:4px; }
+.pair-desc { font-size:11px; color:rgba(255,255,255,0.4); line-height:1.55; font-weight:600; }
+
+.recipes-eyebrow {
+  font-size:11px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(255,255,255,0.35); margin-bottom:16px;
+  display:flex; align-items:center; gap:10px;
+}
+.recipes-eyebrow::before { content:''; display:block; width:16px; height:1px; background:rgba(255,255,255,0.25); }
+
+.recipes-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap:12px;
+}
+@media(max-width:860px){ .recipes-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:480px){ .recipes-grid{grid-template-columns:1fr;} }
+
+.recipe-card {
+  background: rgba(255,255,255,0.05); border-radius:14px;
+  padding: 22px 20px; border: 1px solid rgba(255,255,255,0.08);
+  transition: background .2s, transform .2s;
+}
+.recipe-card:hover { background:rgba(255,107,26,0.15); transform:translateY(-3px); }
+.recipe-num { font-size:11px; font-weight:800; color:rgba(255,107,26,0.5); letter-spacing:0.1em; margin-bottom:5px; }
+.recipe-kr { font-family:'Noto Serif KR',serif; font-size:14px; color:var(--yellow); display:block; margin-bottom:4px; font-weight:700; }
+.recipe-title { font-family:'Fredoka One',cursive; font-size:17px; color:#fff; margin-bottom:8px; }
+.recipe-text { font-size:12px; line-height:1.75; color:rgba(255,255,255,0.45); font-weight:600; }
+
+/* ─── STORAGE ─── */
+.storage { background: var(--bg3); }
+
+.storage-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap:12px;
+}
+@media(max-width:860px){ .storage-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:480px){ .storage-grid{grid-template-columns:1fr;} }
+
+.storage-card {
+  background: var(--card); border-radius:14px; padding:24px 20px;
+  border: 1px solid var(--border);
+  transition: transform .2s, box-shadow .2s;
+}
+.storage-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(255,107,26,0.1); }
+.storage-icon { font-size:28px; margin-bottom:12px; display:block; }
+.storage-num {
+  font-family:'Fredoka One',cursive; font-size:40px;
+  color:rgba(255,107,26,0.1); line-height:1; margin-bottom:8px;
+}
+.storage-title { font-size:14px; font-weight:800; color:var(--ink); margin-bottom:8px; }
+.storage-text { font-size:12px; line-height:1.75; color:var(--muted); font-weight:600; }
+
+/* ─── FACTS ─── */
+.facts { background: var(--bg); }
+
+.facts-ticker {
+  overflow:hidden; white-space:nowrap;
+  padding: 10px 0; margin-bottom:44px;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.facts-ticker-inner {
+  display:inline-block;
+  font-family:'Fredoka One',cursive; font-size:14px;
+  color: var(--orange); opacity: 0.55; letter-spacing:0.1em;
+  animation: ticker 24s linear infinite;
+}
+
+.facts-grid {
+  columns: 3; column-gap: 16px;
+}
+@media(max-width:860px){ .facts-grid{columns:2;} }
+@media(max-width:480px){ .facts-grid{columns:1;} }
+
+.fact-card {
+  break-inside:avoid; margin-bottom:16px;
+  background: var(--card); border-radius:14px;
+  padding: 22px 20px; border: 1px solid var(--border);
+  transition: transform .2s, box-shadow .2s;
+}
+.fact-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(255,107,26,0.1); }
+.fact-card.c-o { border-top: 3px solid var(--orange); }
+.fact-card.c-y { border-top: 3px solid var(--yellow2); }
+.fact-card.c-g { border-top: 3px solid var(--green); }
+
+.fact-icon { font-size:24px; display:block; margin-bottom:8px; }
+.fact-label { font-size:10px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:8px; }
+.fact-card.c-y .fact-label { color:var(--yellow2); }
+.fact-card.c-g .fact-label { color:var(--green); }
+.fact-text { font-size:13px; line-height:1.8; color:rgba(30,13,0,0.68); font-weight:600; }
+.fact-text strong { color:var(--ink); }
+
+/* ─── MEMO ─── */
+.memo {
+  background: var(--orange); color:#fff; position:relative; overflow:hidden;
+}
+.memo::after {
+  content:'🥬'; position:absolute; right:-30px; bottom:-40px;
+  font-size:220px; opacity:0.07; pointer-events:none; user-select:none;
+}
+.memo .wrap {
+  display: grid; grid-template-columns: repeat(4,1fr); gap:0;
+  padding-top:72px; padding-bottom:72px;
+}
+@media(max-width:860px){ .memo .wrap{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:480px){ .memo .wrap{grid-template-columns:1fr;} }
+
+.memo-col {
+  padding: 24px 28px;
+  border-right: 1px solid rgba(255,255,255,0.18);
+}
+.memo-col:last-child { border-right:none; }
+@media(max-width:860px){
+  .memo-col:nth-child(2){ border-right:none; }
+  .memo-col:nth-child(1),
+  .memo-col:nth-child(2){ border-bottom:1px solid rgba(255,255,255,0.18); }
+}
+@media(max-width:480px){
+  .memo-col { border-right:none !important; border-bottom:1px solid rgba(255,255,255,0.15); }
+  .memo-col:last-child { border-bottom:none; }
+}
+
+.memo-icon { font-size:24px; display:block; margin-bottom:6px; }
+.memo-kr { font-family:'Noto Serif KR',serif; font-size:11px; color:rgba(255,255,255,0.38); display:block; margin-bottom:4px; letter-spacing:0.12em; font-weight:700; }
+.memo-title { font-family:'Fredoka One',cursive; font-size:17px; color:#fff; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.2); }
+.memo-list { list-style:none; }
+.memo-list li {
+  font-size:13px; font-weight:700; color:rgba(255,255,255,0.84);
+  padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.1);
+  display:flex; gap:8px; align-items:flex-start; line-height:1.5;
+}
+.memo-list li::before { content:'—'; opacity:.4; flex-shrink:0; font-size:12px; margin-top:1px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink); padding: 44px 28px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:24px;
+}
+@media(max-width:600px){ footer{flex-direction:column; align-items:flex-start;} }
+
+.footer-brand { display:flex; align-items:center; gap:14px; }
+.footer-circle {
+  width:48px; height:48px; border-radius:50%; background:var(--orange);
+  display:flex; align-items:center; justify-content:center; font-size:24px;
+}
+.footer-name { font-family:'Fredoka One',cursive; font-size:22px; color:var(--orange); }
+.footer-tag { font-size:11px; color:rgba(255,255,255,0.3); font-weight:700; letter-spacing:0.12em; text-transform:uppercase; }
+.footer-note { font-size:12px; color:rgba(255,255,255,0.22); max-width:380px; line-height:1.75; text-align:right; font-weight:600; }
+@media(max-width:600px){ .footer-note{text-align:left;} }
+
+/* ─── REVEAL ─── */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo-circle">🥬</div>
+    <div>
+      <div class="nav-name">КИМЧИК</div>
+      <div class="nav-tagline">Домашнее кимчи · 김치</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#benefits">Польза</a></li>
+    <li><a href="#dosage">Дозировка</a></li>
+    <li><a href="#contra">Противопоказания</a></li>
+    <li><a href="#pairings">Рецепты</a></li>
+    <li><a href="#facts">Факты</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-kr" aria-hidden="true">
+    <span>김치</span><span>발효</span>
+  </div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Натуральный продукт · 천연 제품
+      </div>
+      <h1 class="hero-title">КИМ<span class="hl">ЧИК</span></h1>
+      <div class="hero-sub">Домашнее кимчи 🌶️ Острое и яркое</div>
+      <p class="hero-desc">Живой ферментированный продукт по традиционному рецепту. Заботится о твоём кишечнике, иммунитете и настроении — каждый день!</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-num">VII в.</span><div class="hero-stat-label">традиция</div></div>
+        <div class="hero-stat"><span class="hero-stat-num">187</span><div class="hero-stat-label">рецептов</div></div>
+        <div class="hero-stat"><span class="hero-stat-num">15–30</span><div class="hero-stat-label">ккал/100г</div></div>
+      </div>
+    </div>
+    <div class="hero-mascot">
+      <div class="hero-mascot-face">🥬</div>
+      <div class="hero-mascot-caption">Я Кимчик! 🌶️</div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓ листай вниз</div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    🌶️ Острое и яркое &nbsp;<span>·</span>&nbsp; Живые бактерии &nbsp;<span>·</span>&nbsp; 100% натурально &nbsp;<span>·</span>&nbsp; Домашний рецепт &nbsp;<span>·</span>&nbsp; Это ТОП! &nbsp;<span>·</span>&nbsp; Я Кимчик! &nbsp;<span>·</span>&nbsp; Ждём ферментации &nbsp;<span>·</span>&nbsp; С корейским вкусом &nbsp;<span>·</span>&nbsp; Вогонь с тебя! &nbsp;<span>·</span>&nbsp;
+    🌶️ Острое и яркое &nbsp;<span>·</span>&nbsp; Живые бактерии &nbsp;<span>·</span>&nbsp; 100% натурально &nbsp;<span>·</span>&nbsp; Домашний рецепт &nbsp;<span>·</span>&nbsp; Это ТОП! &nbsp;<span>·</span>&nbsp; Я Кимчик! &nbsp;<span>·</span>&nbsp; Ждём ферментации &nbsp;<span>·</span>&nbsp; С корейским вкусом &nbsp;<span>·</span>&nbsp; Вогонь с тебя! &nbsp;<span>·</span>&nbsp;
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">건강 효능 · Доказанная польза</div>
+      <h2 class="sec-title">Что <span class="hl">Кимчик</span> сделает<br>для твоего организма</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal" style="transition-delay:.05s">
+        <span class="benefit-icon">🦠</span>
+        <span class="benefit-kr">장건강 · 면역</span>
+        <h3 class="benefit-title">Кишечник и иммунитет</h3>
+        <p class="benefit-text">Кимчик — живой! Уникальные бактерии Weissella koreensis доходят до кишечника живыми. А там живёт 70% твоего иммунитета.</p>
+        <div class="benefit-data"><strong>Факт:</strong> 3 месяца кимчи — и иммунные клетки работают активнее против патогенов</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.1s">
+        <span class="benefit-icon">❤️</span>
+        <span class="benefit-kr">심장 · 혈관</span>
+        <h3 class="benefit-title">Сердце и сосуды</h3>
+        <p class="benefit-text">Снижает «плохой» холестерин и нормализует давление. Пробиотики нейтрализуют вред соли — Университет Коннектикута это подтвердил.</p>
+        <div class="benefit-data">Глюкоза: <strong>−1,93 мг/дл</strong> · Давление: <strong>−3,48 мм рт.ст.</strong></div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.15s">
+        <span class="benefit-icon">🔥</span>
+        <span class="benefit-kr">체중 · 대사</span>
+        <h3 class="benefit-title">Метаболизм и вес</h3>
+        <p class="benefit-text">Капсаицин разгоняет обмен веществ. Кимчик вкусный, сытный и всего 15–30 ккал на 100 г. Похудение с удовольствием.</p>
+        <div class="benefit-data">3 мес, 60 г/день: <strong>−2,6% жира</strong> (контроль: <strong>+4,7%</strong>)</div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.2s">
+        <span class="benefit-icon">🧠</span>
+        <span class="benefit-kr">신경계 · 기분</span>
+        <h3 class="benefit-title">Настроение и мозг</h3>
+        <p class="benefit-text">Здоровый кишечник = больше серотонина = лучше настроение. Связь «кишечник — мозг» доказана наукой.</p>
+        <div class="benefit-data">Ферментированные продукты коррелируют со <strong>снижением риска депрессии</strong></div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.25s">
+        <span class="benefit-icon">🛡️</span>
+        <span class="benefit-kr">항산화 · 항염</span>
+        <h3 class="benefit-title">Антиоксиданты</h3>
+        <p class="benefit-text">Капуста, чеснок, имбирь, перец — команда антиоксидантов. Флавоноиды и аллицин борются с воспалением и свободными радикалами.</p>
+        <div class="benefit-data">Аллицин: <strong>антибактериальный эффект</strong> · Имбирь: <strong>противовоспалитель</strong></div>
+      </div>
+      <div class="benefit-card reveal" style="transition-delay:.3s">
+        <span class="benefit-icon">✨</span>
+        <span class="benefit-kr">피부 · 미용</span>
+        <h3 class="benefit-title">Кожа сияет</h3>
+        <p class="benefit-text">Витамин А для кожи и зрения, лактобактерии против воспалений на коже. Корейские девушки давно знают этот секрет.</p>
+        <div class="benefit-data">Вит. А, К, B1, B2 · Кальций · Железо</div>
+      </div>
+    </div>
+
+    <div class="kimchik-block reveal">
+      <div class="kimchik-block-face">🥬</div>
+      <div class="kimchik-block-text">
+        Я Кимчик! И обещаю — <em>кишечник скажет тебе спасибо</em> уже через 2 недели. Ешь меня каждый день. <em>Это ТОП!</em> 🌶️
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="nutrition" id="nutrition">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">영양 성분 · Состав</div>
+      <h2 class="sec-title light">Витамины и <span class="hl">живые культуры</span></h2>
+    </div>
+    <div class="nut-grid">
+      <div class="reveal">
+        <p class="nut-intro">Кимчик — редкий продукт, где витамины, минералы и живые пробиотики работают вместе. Ферментация не разрушает — она приумножает пользу.</p>
+        <ul class="vit-list">
+          <li class="vit-item"><div class="vit-letter">A</div><div><div class="vit-name">Витамин А (β-каротин)</div><div class="vit-desc">Здоровье зрения, кожи и слизистых · антиоксидант</div></div></li>
+          <li class="vit-item"><div class="vit-letter">B</div><div><div class="vit-name">Витамины B1, B2, B12</div><div class="vit-desc">Энергообмен, нервная система · B12 синтезируется при ферментации</div></div></li>
+          <li class="vit-item"><div class="vit-letter">C</div><div><div class="vit-name">Витамин C</div><div class="vit-desc">Иммунитет и коллаген · ферментация сохраняет лучше тепловой обработки</div></div></li>
+          <li class="vit-item"><div class="vit-letter">K</div><div><div class="vit-name">Витамин K2</div><div class="vit-desc">Свёртываемость крови, здоровье костей · синтезируется бактериями</div></div></li>
+          <li class="vit-item"><div class="vit-letter" style="font-size:18px;">Ca</div><div><div class="vit-name">Кальций и железо</div><div class="vit-desc">Кости, зубы, кроветворение · биодоступность выше при ферментации</div></div></li>
+        </ul>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="bacteria-box">
+          <div class="bacteria-tag">🦠 살아있는 유산균 · Живая культура</div>
+          <div class="bacteria-name">Weissella koreensis</div>
+          <p class="bacteria-text">Уникальная бактерия, найденная только в кимчи. Настоящий секрет его силы.</p>
+          <ul class="bacteria-list">
+            <li class="bacteria-item">Противовоспалительные полисахариды</li>
+            <li class="bacteria-item">Доходит живым до кишечника</li>
+            <li class="bacteria-item">Подавляет сальмонеллу и стафилококк</li>
+            <li class="bacteria-item">Улучшает состав микробиоты</li>
+            <li class="bacteria-item">Стимулирует выработку жирных кислот</li>
+          </ul>
+        </div>
+        <div class="cal-box">
+          <div class="cal-label">Калорийность 100 г · 열량</div>
+          <div class="cal-num">15–30</div>
+          <div class="cal-unit">ккал · низкокалорийно</div>
+          <div class="cal-detail">Белки: ~1,5 г · Углеводы: ~3 г · Клетчатка: ~1,6 г · Соль: ~1,5–2 г</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOSAGE -->
+<section class="dosage" id="dosage">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">복용량 · Дозировка</div>
+      <h2 class="sec-title">Сколько и <span class="hl">когда есть?</span></h2>
+    </div>
+    <div class="dos-grid">
+      <div class="reveal">
+        <div class="dose-table-wrap">
+          <table class="dose-table">
+            <thead><tr><th>Категория</th><th>Количество</th></tr></thead>
+            <tbody>
+              <tr><td><div class="dose-cat">🐣 Знакомство</div><div class="dose-sub">Никогда не ели ферментированное</div></td><td><div class="dose-amount">20–30 г</div><div class="dose-sub">1–2 ст. ложки</div></td></tr>
+              <tr><td><div class="dose-cat">💪 Поддерживающая</div><div class="dose-sub">Минимум для пробиотического эффекта</div></td><td><div class="dose-amount">50–80 г</div><div class="dose-sub">3–5 ст. ложек</div></td></tr>
+              <tr><td><div class="dose-cat">🔥 Оптимальная</div><div class="dose-sub">Максимум пользы</div></td><td><div class="dose-amount">100–150 г</div><div class="dose-sub">6–10 ст. ложек</div></td></tr>
+              <tr><td><div class="dose-cat">🌶️ Максимум</div><div class="dose-sub">Не каждый день — из-за соли</div></td><td><div class="dose-amount">~200 г</div><div class="dose-sub">вся упаковка</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dose-note">Начинай с малых порций — кишечнику нужно привыкнуть! Ешь ежедневно или через день. Живые культуры любят регулярность 🌟</div>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div style="font-family:'Fredoka One',cursive;font-size:20px;color:var(--ink);margin-bottom:16px;">⏰ Когда есть</div>
+        <ul class="timing-list">
+          <li class="timing-item t-go"><div class="timing-icon">☀️</div><div><div class="timing-label">✓ Идеально — утро или обед</div><div class="timing-text">Бодрит, ускоряет метаболизм и запускает пищеварение на весь день</div></div></li>
+          <li class="timing-item t-warn"><div class="timing-icon">🌙</div><div><div class="timing-label">⚠ Осторожно — вечер</div><div class="timing-text">Острое может мешать сну, возможно газообразование</div></div></li>
+          <li class="timing-item t-stop"><div class="timing-icon">🚫</div><div><div class="timing-label">✗ Нельзя — натощак</div><div class="timing-text">Кислота и перец раздражают пустой желудок</div></div></li>
+          <li class="timing-item t-tip"><div class="timing-icon">🍺</div><div><div class="timing-label">→ Лайфхак — рассол</div><div class="timing-text">Корейское средство от похмелья и для восполнения электролитов</div></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRA -->
+<section class="contra" id="contra">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">주의 사항 · Противопоказания</div>
+      <h2 class="sec-title">Кому нужно <span class="hl">быть осторожным?</span></h2>
+    </div>
+    <div class="contra-layout">
+      <div class="reveal">
+        <div class="contra-group-label" style="color:var(--red)">🚫 Абсолютные</div>
+        <ul class="contra-list">
+          <li class="contra-item"><div class="contra-dot r"></div><div><div class="contra-name">Гипертония</div><div class="contra-reason">Много натрия → скачки давления и задержка жидкости</div></div></li>
+          <li class="contra-item"><div class="contra-dot r"></div><div><div class="contra-name">Серьёзные ССЗ</div><div class="contra-reason">Дополнительная нагрузка на сердце из-за соли</div></div></li>
+          <li class="contra-item"><div class="contra-dot r"></div><div><div class="contra-name">Гастрит в обострении</div><div class="contra-reason">Острые специи и кислоты раздражают слизистую</div></div></li>
+          <li class="contra-item"><div class="contra-dot r"></div><div><div class="contra-name">Язва желудка / 12-кишки</div><div class="contra-reason">Агрессивное воздействие усиливает симптомы</div></div></li>
+          <li class="contra-item"><div class="contra-dot r"></div><div><div class="contra-name">Хроническая изжога (ГЭРБ)</div><div class="contra-reason">Кислое и острое усиливают рефлюкс</div></div></li>
+        </ul>
+      </div>
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="contra-group-label" style="color:var(--yellow2)">⚠️ С осторожностью</div>
+        <ul class="contra-list">
+          <li class="contra-item"><div class="contra-dot y"></div><div><div class="contra-name">Аллергия на морепродукты</div><div class="contra-reason">Часто есть анчоусы, креветки, рыбный соус — читай состав</div></div></li>
+          <li class="contra-item"><div class="contra-dot y"></div><div><div class="contra-name">Непереносимость гистамина</div><div class="contra-reason">Ферментация накапливает гистамин → головная боль, тошнота</div></div></li>
+          <li class="contra-item"><div class="contra-dot y"></div><div><div class="contra-name">Беременность</div><div class="contra-reason">В умеренных количествах безопасно; возможная изжога</div></div></li>
+          <li class="contra-item"><div class="contra-dot y"></div><div><div class="contra-name">Дети до 3–4 лет</div><div class="contra-reason">Не рекомендуется. Старшим — понемногу, промыв от перца</div></div></li>
+          <li class="contra-item"><div class="contra-dot y"></div><div><div class="contra-name">Панкреатит</div><div class="contra-reason">В обострении — исключить. В ремиссии — только с врачом</div></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="contra-note reveal">
+      <div class="contra-note-face">🥬</div>
+      <div>
+        <span class="contra-note-kr">의사와 상담하세요</span>
+        <div class="contra-note-text">Кимчик говорит: <strong>«Я хочу тебе помочь — поэтому будь честен с собой!»</strong> При хронических болезнях сначала поговори с врачом. Здоровье важнее всего 💛</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIRINGS -->
+<section class="pairings" id="pairings">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">요리 궁합 · Гастрономия</div>
+      <h2 class="sec-title light">С чем есть и <span class="hl">как готовить?</span></h2>
+    </div>
+    <div class="pairs-grid reveal">
+      <div class="pair-item"><span class="pair-emoji">🍚</span><span class="pair-kr">밥</span><div class="pair-name">Рис</div><div class="pair-desc">Самое классическое сочетание</div></div>
+      <div class="pair-item"><span class="pair-emoji">🥩</span><span class="pair-kr">고기</span><div class="pair-name">Мясо</div><div class="pair-desc">Помогает усвоению жирного</div></div>
+      <div class="pair-item"><span class="pair-emoji">🥚</span><span class="pair-kr">달걀</span><div class="pair-name">Яйца</div><div class="pair-desc">Идеальный завтрак!</div></div>
+      <div class="pair-item"><span class="pair-emoji">🫘</span><span class="pair-kr">두부</span><div class="pair-name">Тофу</div><div class="pair-desc">Балансирует остроту</div></div>
+      <div class="pair-item"><span class="pair-emoji">🍝</span><span class="pair-kr">파스타</span><div class="pair-name">Паста</div><div class="pair-desc">В сливочный соус — огонь!</div></div>
+      <div class="pair-item"><span class="pair-emoji">🍔</span><span class="pair-kr">버거</span><div class="pair-name">Бургеры</div><div class="pair-desc">Вместо огурцов — глубже</div></div>
+    </div>
+
+    <div class="recipes-eyebrow reveal">горячие блюда · 요리법</div>
+    <div class="recipes-grid reveal">
+      <div class="recipe-card">
+        <div class="recipe-num">№ 01</div>
+        <span class="recipe-kr">김치찌개</span>
+        <div class="recipe-title">Кимчи-чигэ 🍲</div>
+        <div class="recipe-text">Суп со свининой и тофу. Обжарь кимчи, добавь мясо, залей бульоном. Особенно крут с перезревшим кимчи!</div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-num">№ 02</div>
+        <span class="recipe-kr">김치볶음밥</span>
+        <div class="recipe-title">Кимчи-боккым 🍳</div>
+        <div class="recipe-text">Жареный рис с кимчи и яйцом. Кунжутное масло обязательно. Готово за 10 минут!</div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-num">№ 03</div>
+        <span class="recipe-kr">김치전</span>
+        <div class="recipe-title">Кимчи-чон 🥞</div>
+        <div class="recipe-text">Оладьи: нарежь кимчи, смешай с яйцом и мукой, обжарь. Хрустящие снаружи, сочные внутри!</div>
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-num">№ 04</div>
+        <span class="recipe-kr">김치 감자튀김</span>
+        <div class="recipe-title">Кимчи-картошка 🍟</div>
+        <div class="recipe-text">Картофель фри в пасте кимчи или с пудрой — вирусный фьюжн-стрит-фуд!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORAGE -->
+<section class="storage" id="storage">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">보관 방법 · Хранение</div>
+      <h2 class="sec-title">Как хранить <span class="hl">Кимчика?</span></h2>
+    </div>
+    <div class="storage-grid reveal">
+      <div class="storage-card">
+        <span class="storage-icon">📦</span>
+        <div class="storage-num">01</div>
+        <div class="storage-title">В упаковке</div>
+        <div class="storage-text">До 60 дней в холодильнике при +2…+5°C. Не вскрывай раньше — упаковка защищает от окисления.</div>
+      </div>
+      <div class="storage-card">
+        <span class="storage-icon">🫙</span>
+        <div class="storage-num">02</div>
+        <div class="storage-title">После вскрытия</div>
+        <div class="storage-text">Стеклянная банка с плотной крышкой. Кимчи продолжает ферментироваться — вкус богатеет. Это нормально!</div>
+      </div>
+      <div class="storage-card">
+        <span class="storage-icon">❄️</span>
+        <div class="storage-num">03</div>
+        <div class="storage-title">Заморозка</div>
+        <div class="storage-text">До 3 месяцев. Текстура мягче — идеально для супов и жарки.</div>
+      </div>
+      <div class="storage-card">
+        <span class="storage-icon">🌡️</span>
+        <div class="storage-num">04</div>
+        <div class="storage-title">김치냉장고</div>
+        <div class="storage-text">В Корее — специальные холодильники. Дома: холоднее = медленнее ферментация = дольше хранение.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts" id="facts">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">역사 · 문화 · История и культура</div>
+      <h2 class="sec-title">Знаешь ли ты <span class="hl">о кимчи всё?</span></h2>
+    </div>
+    <div class="facts-ticker reveal" aria-hidden="true">
+      <div class="facts-ticker-inner">
+        김치 · История VII в. · 한국 · Птичий грипп 2003 · 박물관 · 187 рецептов · ЮНЕСКО · 우주 · МКС · 김장 · Кимджан · Советские корейцы · «Самая здоровая еда мира» ·&nbsp;&nbsp;
+        김치 · История VII в. · 한국 · Птичий грипп 2003 · 박물관 · 187 рецептов · ЮНЕСКО · 우주 · МКС · 김장 · Кимджан · Советские корейцы · «Самая здоровая еда мира» ·&nbsp;&nbsp;
+      </div>
+    </div>
+    <div class="facts-grid">
+      <div class="fact-card c-o reveal"><span class="fact-icon">🏛️</span><div class="fact-label">История · 역사</div><p class="fact-text">Кимчи существует с <strong>VII века н.э.</strong> — изначально просто солёные овощи на зиму. Тысячелетняя традиция в каждой упаковке.</p></div>
+      <div class="fact-card c-y reveal"><span class="fact-icon">🌶️</span><div class="fact-label">Красный перец · 고추</div><p class="fact-text">Острый перец завезли <strong>португальские торговцы</strong> после XVI века. Первое кимчи с перцем упоминается в <strong>1765 году</strong>.</p></div>
+      <div class="fact-card c-g reveal"><span class="fact-icon">🦠</span><div class="fact-label">Птичий грипп 2003</div><p class="fact-text">Во время эпидемии <strong>ни один кореец не заболел</strong>! Даже за рубежом. Японские учёные связали это с регулярным употреблением кимчи.</p></div>
+      <div class="fact-card reveal"><span class="fact-icon">🏛️</span><div class="fact-label">Музей · 박물관</div><p class="fact-text">В Сеуле есть Музей кимчи с коллекцией <strong>187 рецептов</strong>. Сезонные, региональные, семейные — все разные.</p></div>
+      <div class="fact-card c-o reveal"><span class="fact-icon">🌍</span><div class="fact-label">ЮНЕСКО · 유네스코</div><p class="fact-text">Традиция кимджан — <strong>нематериальное наследие ЮНЕСКО</strong> с 2013 года. Журнал Health назвал кимчи <strong>«самой здоровой едой мира»</strong>.</p></div>
+      <div class="fact-card c-y reveal"><span class="fact-icon">🛸</span><div class="fact-label">МКС · 우주</div><p class="fact-text">В 2008 году астронавт <strong>Ли Со Ён</strong> взяла кимчи на борт МКС. Учёные разработали специальную космическую версию.</p></div>
+      <div class="fact-card c-g reveal"><span class="fact-icon">🥗</span><div class="fact-label">Корё-сарам</div><p class="fact-text">Советские корейцы создали версию из белокочанной капусты и моркови. Так появились знаменитые <strong>«корейские салаты»</strong>.</p></div>
+      <div class="fact-card reveal"><span class="fact-icon">👨‍👩‍👧‍👦</span><div class="fact-label">Кимджан · 김장</div><p class="fact-text"><strong>Кимджан</strong> — традиция массового приготовления кимчи на зиму. Семьи, соседи, целые деревни вместе. Магия объединения.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMO -->
+<section class="memo">
+  <div class="wrap">
+    <div class="memo-col">
+      <span class="memo-icon">💪</span>
+      <span class="memo-kr">건강 효능</span>
+      <div class="memo-title">Польза</div>
+      <ul class="memo-list">
+        <li>Пробиотики для кишечника</li>
+        <li>Снижение давления</li>
+        <li>Ускорение метаболизма</li>
+        <li>Антиоксидантная защита</li>
+        <li>Витамины A, B, C, K</li>
+        <li>Настроение и серотонин</li>
+      </ul>
+    </div>
+    <div class="memo-col">
+      <span class="memo-icon">🥄</span>
+      <span class="memo-kr">복용량</span>
+      <div class="memo-title">Дозировка</div>
+      <ul class="memo-list">
+        <li>Старт: 1–2 ст. ложки</li>
+        <li>Оптимум: 50–150 г/день</li>
+        <li>Ежедневно или через день</li>
+        <li>Лучше утром или в обед</li>
+        <li>Всегда в составе блюда</li>
+      </ul>
+    </div>
+    <div class="memo-col">
+      <span class="memo-icon">🍽️</span>
+      <span class="memo-kr">요리 궁합</span>
+      <div class="memo-title">С чем есть</div>
+      <ul class="memo-list">
+        <li>Рис, мясо, яйца, тофу</li>
+        <li>Суп 김치찌개</li>
+        <li>Жареный рис 볶음밥</li>
+        <li>Оладьи 김치전</li>
+        <li>Бургеры и сэндвичи</li>
+        <li>Паста, картошка фри</li>
+      </ul>
+    </div>
+    <div class="memo-col">
+      <span class="memo-icon">⚠️</span>
+      <span class="memo-kr">주의 사항</span>
+      <div class="memo-title">Осторожно</div>
+      <ul class="memo-list">
+        <li>Гипертония и ССЗ</li>
+        <li>Гастрит и язва</li>
+        <li>Изжога (ГЭРБ)</li>
+        <li>Аллергия на море</li>
+        <li>Непереносимость гистамина</li>
+        <li>Дети до 3–4 лет</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-circle">🥬</div>
+    <div>
+      <div class="footer-name">КИМЧИК</div>
+      <div class="footer-tag">Домашнее кимчи · Острое и яркое</div>
+    </div>
+  </div>
+  <div class="footer-note">Информация носит образовательный характер и не является медицинской рекомендацией. При хронических заболеваниях проконсультируйтесь с врачом.</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'),60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.07, rootMargin:'0px 0px -24px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
